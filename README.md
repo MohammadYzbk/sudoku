@@ -1,4 +1,13 @@
 # Sudoku Map Generator & Solver
+
+**▶ [Play it in your browser](https://mohammadyzbk.github.io/sudoku/)**: the web version runs this repo's Go solver and generator compiled to WebAssembly (`cmd/web`, `web/`).
+
+Build and preview it locally:
+```sh
+./web/build.sh && python3 -m http.server -d _site 8080   # then open http://localhost:8080
+```
+Every push to `master` redeploys it to GitHub Pages (`.github/workflows/pages.yml`).
+
 This repository is a throwaway implementation of a solver and generator of Sudoku puzzles.
 This implementation is based on the work of Peter Norvig and uses his representation of Sudoku puzzle
 

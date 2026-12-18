@@ -1,0 +1,167 @@
+:root {
+  --bg: #f6f5f1;
+  --panel: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6b6b70;
+  --line: #c9c7c0;
+  --line-strong: #1d1d1f;
+  --given: #1d1d1f;
+  --entry: #2f5fd0;
+  --peer: #ecebe5;
+  --same: #d9e3fa;
+  --selected: #b9cdf6;
+  --bad: #c62f2f;
+  --bad-bg: #fbe3e3;
+  --accent: #2f5fd0;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416;
+    --panel: #1e1e21;
+    --ink: #ededf0;
+    --muted: #9a9aa2;
+    --line: #3a3a40;
+    --line-strong: #d0d0d6;
+    --given: #ededf0;
+    --entry: #82a6ff;
+    --peer: #26262b;
+    --same: #263252;
+    --selected: #34477a;
+    --bad: #ff7b7b;
+    --bad-bg: #4a2224;
+    --accent: #5b84f0;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 14px 32px;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+h1 { margin: 0; font-size: 1.6rem; letter-spacing: 0.02em; }
+
+.status { display: flex; gap: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.toolbar, .actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.toolbar label { flex: 1; }
+.toolbar select { width: 100%; }
+.actions { flex-wrap: wrap; margin-top: 12px; }
+.actions button { flex: 1 1 30%; }
+
+button, select {
+  font: inherit;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+button:hover:not(:disabled), select:hover { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button[aria-pressed="true"] { background: var(--same); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+#board-wrap { position: relative; }
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  aspect-ratio: 1;
+  background: var(--panel);
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.1rem, 5.5vw, 1.7rem);
+  color: var(--entry);
+  cursor: pointer;
+}
+.cell:nth-child(9n) { border-right: none; }
+.cell:nth-child(9n + 3), .cell:nth-child(9n + 6) { border-right: 2px solid var(--line-strong); }
+.cell:nth-child(n + 19):nth-child(-n + 27),
+.cell:nth-child(n + 46):nth-child(-n + 54) { border-bottom: 2px solid var(--line-strong); }
+.cell:nth-child(n + 73) { border-bottom: none; }
+
+.cell.given { color: var(--given); font-weight: 600; }
+.cell.peer { background: var(--peer); }
+.cell.same { background: var(--same); }
+.cell.selected { background: var(--selected); }
+.cell.conflict { color: var(--bad); }
+.cell.wrong { background: var(--bad-bg); color: var(--bad); }
+
+.notes {
+  position: absolute;
+  inset: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-size: clamp(0.5rem, 2.2vw, 0.68rem);
+  color: var(--muted);
+  line-height: 1;
+}
+.notes span { display: flex; align-items: center; justify-content: center; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  font-weight: 600;
+  border-radius: 6px;
+}
+.overlay.show { display: flex; }
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+}
+.pad button { padding: 10px 0; font-size: 1.2rem; font-weight: 600; }
+.pad button small { display: block; font-size: 0.65rem; font-weight: 400; color: var(--muted); }
+
+.message { min-height: 1.4em; text-align: center; font-weight: 600; margin: 14px 0 6px; }
+.message.win { color: var(--accent); }
+
+footer { color: var(--muted); font-size: 0.8rem; text-align: center; margin-top: 18px; }
+footer a { color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku</title>
+  <meta name="description" content="Sudoku in the browser. Puzzles are generated and solved by a Go engine compiled to WebAssembly.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 9 9%27%3E%3Crect width=%279%27 height=%279%27 rx=%271%27 fill=%27%232f5fd0%27/%3E%3Cpath d=%27M3 0v9M6 0v9M0 3h9M0 6h9%27 stroke=%27white%27 stroke-width=%27.35%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sudoku</h1>
+      <div class="status">
+        <span id="timer">00:00</span>
+        <span id="mistakes" title="Wrong digits found by Check">Mistakes: 0</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <label>
+        <span class="sr-only">Difficulty</span>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <button id="new-game" class="primary">New game</button>
+    </div>
+
+    <div id="board-wrap">
+      <div id="board" role="grid" aria-label="Sudoku board"></div>
+      <div id="overlay" class="overlay">Loading solver…</div>
+    </div>
+
+    <div class="actions">
+      <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="erase" title="Erase (Backspace)">Erase</button>
+      <button id="notes" title="Pencil notes (N)" aria-pressed="false">Notes: off</button>
+      <button id="hint" title="Fill one square">Hint</button>
+      <button id="check" title="Mark wrong digits">Check</button>
+      <button id="solve" title="Show the solution">Solve</button>
+    </div>
+
+    <div id="pad" class="pad"></div>
+
+    <p id="message" class="message" aria-live="polite"></p>
+
+    <footer>
+      Puzzles generated and solved by a
+      <a href="https://github.com/MohammadYzbk/sudoku">Go constraint-propagation solver</a>
+      running in WebAssembly.
+    </footer>
+  </main>
+
+  <script src="wasm_exec.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
